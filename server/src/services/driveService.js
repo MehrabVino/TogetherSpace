@@ -14,9 +14,6 @@ export function createDriveService({ driveRepo }) {
       if (!buffer || !Buffer.isBuffer(buffer) || buffer.length === 0) {
         return { error: "empty_file" };
       }
-      if (buffer.length > 50 * 1024 * 1024) {
-        return { error: "file_too_large" };
-      }
       return driveRepo.saveFile(userId, parentPath, fileName, buffer);
     },
 
@@ -42,4 +39,3 @@ export function createDriveService({ driveRepo }) {
     }
   };
 }
-

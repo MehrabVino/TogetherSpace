@@ -27,6 +27,8 @@ export default function FilesApp() {
     setRenamingName,
     error,
     copiedPath,
+    uploadProgress,
+    downloadProgress,
     breadcrumbs,
     goTo,
     openFolder,
@@ -85,6 +87,28 @@ export default function FilesApp() {
             </button>
           </div>
         </section>
+
+        {uploadProgress ? (
+          <section className="drive-progress">
+            <div className="drive-progress-head">
+              <strong>Uploading</strong>
+              <small>{uploadProgress.fileName}</small>
+            </div>
+            <progress max={100} value={uploadProgress.percent} />
+            <small>{uploadProgress.percent}%</small>
+          </section>
+        ) : null}
+
+        {downloadProgress ? (
+          <section className="drive-progress">
+            <div className="drive-progress-head">
+              <strong>Downloading</strong>
+              <small>{downloadProgress.fileName}</small>
+            </div>
+            <progress max={100} value={downloadProgress.percent} />
+            <small>{downloadProgress.percent}%</small>
+          </section>
+        ) : null}
 
         <section className="drive-table-wrap">
           <table className="drive-table">

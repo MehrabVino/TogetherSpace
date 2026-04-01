@@ -2774,3 +2774,51 @@ body.theme-dark .tab.active {
   flex: 1 1 auto;
   min-height: 0;
 }
+
+/* Minimal chat refresh + transfer progress */
+.chat-shell {
+  background: var(--bg);
+  gap: 0;
+}
+
+.sidebar,
+.chat-room,
+.chat-composer,
+.chat-list-item,
+.message,
+.room-head,
+.room-meta {
+  border-radius: 12px;
+}
+
+.chat-room {
+  padding: 0.75rem;
+}
+
+@media (max-width: 900px) {
+  .chat-shell {
+    grid-template-columns: 1fr;
+  }
+}
+
+.drive-progress,
+.cinema-transfer {
+  margin: 0.65rem 0;
+  padding: 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-soft);
+  display: grid;
+  gap: 0.35rem;
+}
+
+.drive-progress-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.drive-progress progress,
+.cinema-transfer progress {
+  width: 100%;
+}

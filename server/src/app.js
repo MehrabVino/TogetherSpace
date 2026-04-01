@@ -49,7 +49,7 @@ function createMailer() {
 
 export async function createApp() {
   const env = getEnv();
-  const app = fastifyModule({ logger: false, bodyLimit: 55 * 1024 * 1024 });
+  const app = fastifyModule({ logger: false, bodyLimit: 512 * 1024 * 1024 });
 
   await registerCorePlugins(app, env);
 

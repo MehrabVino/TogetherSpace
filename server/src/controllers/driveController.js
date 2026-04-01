@@ -67,7 +67,6 @@ export function createDriveController({ driveService, env }) {
       if (!Buffer.isBuffer(buffer)) return reply.code(400).send({ error: "Invalid file body" });
       const result = driveService.uploadFile(req.user.sub, parentPath, fileName, buffer);
       if (result.error === "empty_file") return reply.code(400).send({ error: "File is empty" });
-      if (result.error === "file_too_large") return reply.code(413).send({ error: "File too large (max 50MB)" });
       if (result.error === "invalid_name") return reply.code(400).send({ error: "Invalid file name" });
       if (result.error === "not_found") return reply.code(404).send({ error: "Target folder not found" });
       if (result.error === "exists") return reply.code(409).send({ error: "File already exists" });
