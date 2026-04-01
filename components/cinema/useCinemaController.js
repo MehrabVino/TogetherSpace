@@ -20,6 +20,8 @@ export function useCinemaController() {
   const [messages, setMessages] = useState([]);
   const [chatDraft, setChatDraft] = useState("");
   const [localVideoName, setLocalVideoName] = useState("");
+  const [localVideoLoading, setLocalVideoLoading] = useState(false);
+  const [localVideoProgress, setLocalVideoProgress] = useState(0);
   const [voiceEnabled, setVoiceEnabled] = useState(false);
   const [error, setError] = useState("");
 
@@ -325,16 +327,40 @@ export function useCinemaController() {
     if (localObjectUrlRef.current) {
       URL.revokeObjectURL(localObjectUrlRef.current);
     }
-    const objectUrl = URL.createObjectURL(file);
-    localObjectUrlRef.current = objectUrl;
-    setLocalVideoName(file.name);
-    setVideoUrl(objectUrl);
-    setVideoDraft("");
-    const video = videoRef.current;
-    if (video) {
-      video.currentTime = 0;
-      video.pause();
-    }
+    setLocalVideoLoading(true);
+    setLocalVideoProgress(0);
+
+    const reader = new FileReader();
+    reader.onprogress = (event) => {
+      if (!event.lengthComputable) return;
+      setLocalVideoProgress(Math.round((event.loaded / event.total) * 100));
+    };
+    reader.onerror = () => {
+      setError("Could not load this video file.");
+      setLocalVideoLoading(false);
+      setLocalVideoProgress(0);
+    };
+    reader.onload = () => {
+      const bytes = reader.result;
+      if (!(bytes instanceof ArrayBuffer)) {
+        setError("Could not load this video file.");
+        setLocalVideoLoading(false);
+        return;
+      }
+      const objectUrl = URL.createObjectURL(new Blob([bytes], { type: mime || "video/mp4" }));
+      localObjectUrlRef.current = objectUrl;
+      setLocalVideoName(file.name);
+      setVideoUrl(objectUrl);
+      setVideoDraft("");
+      setLocalVideoProgress(100);
+      setLocalVideoLoading(false);
+      const video = videoRef.current;
+      if (video) {
+        video.currentTime = 0;
+        video.pause();
+      }
+    };
+    reader.readAsArrayBuffer(file);
   }, []);
 
   const copyRoomId = useCallback(async () => {
@@ -414,6 +440,8 @@ export function useCinemaController() {
     chatDraft,
     setChatDraft,
     localVideoName,
+    localVideoLoading,
+    localVideoProgress,
     error,
     videoRef,
     joinRoom,

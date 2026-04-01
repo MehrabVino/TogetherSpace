@@ -11,6 +11,8 @@ const NAV_ITEMS = [
   { href: "/meet", label: "Meet" },
   { href: "/files", label: "Files" },
   { href: "/cinema", label: "Watch" },
+  { href: "/github", label: "GitHub" },
+  { href: "/gitlab", label: "GitLab" },
   { href: "/contact", label: "Contact Together" }
 ];
 

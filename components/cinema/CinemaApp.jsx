@@ -21,6 +21,8 @@ export default function CinemaApp() {
     chatDraft,
     setChatDraft,
     localVideoName,
+    localVideoLoading,
+    localVideoProgress,
     error,
     videoRef,
     joinRoom,
@@ -105,6 +107,12 @@ export default function CinemaApp() {
               </button>
             </div>
             {localVideoName ? <div className="cinema-local-note">Local video: {localVideoName}</div> : null}
+            {localVideoLoading ? (
+              <div className="cinema-transfer">
+                <small>Preparing local video… {localVideoProgress}%</small>
+                <progress max={100} value={localVideoProgress} />
+              </div>
+            ) : null}
             {videoUrl ? (
               <video
                 ref={videoRef}

@@ -19,6 +19,8 @@ export function useDriveController() {
   const [renamingName, setRenamingName] = useState("");
   const [error, setError] = useState("");
   const [copiedPath, setCopiedPath] = useState("");
+  const [uploadProgress, setUploadProgress] = useState(null);
+  const [downloadProgress, setDownloadProgress] = useState(null);
 
   const breadcrumbs = useMemo(() => {
     const parts = pathParts(currentPath);
@@ -81,14 +83,19 @@ export function useDriveController() {
       if (!files.length) return;
       setLoading(true);
       setError("");
+      setUploadProgress({ fileName: files[0]?.name || "", percent: 0 });
       try {
         for (const file of files) {
-          await services.driveService.upload(currentPath, file);
+          setUploadProgress({ fileName: file.name, percent: 0 });
+          await services.driveService.upload(currentPath, file, (progress) =>
+            setUploadProgress({ fileName: file.name, percent: progress.percent || 0 })
+          );
         }
         await load(currentPath);
       } catch (err) {
         setError(err.message);
       } finally {
+        setUploadProgress(null);
         setLoading(false);
       }
     },
@@ -133,9 +140,14 @@ export function useDriveController() {
   const downloadItem = useCallback(
     async (item) => {
       try {
-        await services.driveService.download(item.path);
+        setDownloadProgress({ fileName: item.name, percent: 0 });
+        await services.driveService.download(item.path, (progress) =>
+          setDownloadProgress({ fileName: item.name, percent: progress.percent || 0 })
+        );
       } catch (err) {
         setError(err.message);
+      } finally {
+        setDownloadProgress(null);
       }
     },
     [services.driveService]
@@ -166,6 +178,8 @@ export function useDriveController() {
     setRenamingName,
     error,
     copiedPath,
+    uploadProgress,
+    downloadProgress,
     breadcrumbs,
     load,
     openFolder,
@@ -180,4 +194,3 @@ export function useDriveController() {
     shareItem
   };
 }
-
